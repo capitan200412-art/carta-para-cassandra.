@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Cassandra</title>
+
+  <!-- Google Fonts: única dependencia externa permitida -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================= -->
+  <!-- FONDO PERSISTENTE: cielo nocturno, luna, estrellas -->
+  <!-- Este fondo se mantiene visible durante toda la experiencia -->
+  <!-- ============================================= -->
+  <div class="night-sky" id="nightSky" aria-hidden="true">
+    <div class="stars-layer" id="starsLayer"></div>
+    <div class="sparkles-layer" id="sparklesLayer"></div>
+    <div class="shooting-stars-layer" id="shootingStarsLayer"></div>
+    <div class="moon">
+      <div class="moon-crater crater-1"></div>
+      <div class="moon-crater crater-2"></div>
+      <div class="moon-crater crater-3"></div>
+    </div>
+  </div>
+
+  <!-- ============================================= -->
+  <!-- CONTENEDOR DE EFECTOS FLOTANTES -->
+  <!-- Aquí se insertan dinámicamente corazones y pétalos -->
+  <!-- ============================================= -->
+  <div class="floating-container" id="floatingContainer" aria-hidden="true"></div>
+
+  <!-- ============================================= -->
+  <!-- PANTALLA 1: PANTALLA INICIAL -->
+  <!-- ============================================= -->
+  <section id="introScreen" class="screen intro-screen">
+    <div class="intro-content">
+      <h1 class="intro-title">Para Cassandra</h1>
+      <p class="intro-text">Tengo algo especial para ti, hecho con calma y con cariño...</p>
+      <button id="openBtn" class="btn-primary" type="button">Abrir 🌙</button>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- PANTALLA 2: SOBRE 3D -->
+  <!-- ============================================= -->
+  <section id="envelopeScreen" class="screen envelope-screen hidden">
+    <div class="envelope-wrapper">
+      <div class="envelope" id="envelope">
+        <div class="envelope-back"></div>
+        <div class="envelope-letter-inside"></div>
+        <div class="envelope-flap"></div>
+        <div class="envelope-front-left"></div>
+        <div class="envelope-front-right"></div>
+        <div class="wax-seal" id="waxSeal">❤</div>
+      </div>
+      <p class="envelope-hint" id="envelopeHint">toca el sobre para abrirlo</p>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- PANTALLA 3: LA CARTA (efecto máquina de escribir) -->
+  <!-- ============================================= -->
+  <section id="letterScreen" class="screen letter-screen hidden">
+    <div class="letter-paper">
+      <h2 class="letter-title">Para Cassandra,</h2>
+
+      <div class="counter-box">
+        <span id="counterNumber">0</span> / <span id="counterTotal">0</span>
+        <span class="counter-label">pequeños gracias</span>
+      </div>
+
+      <div class="typewriter-box">
+        <p class="typewriter-text" id="typewriterText"></p><span class="typewriter-cursor" id="typewriterCursor">|</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- FINAL: corazón gigante latiendo -->
+  <!-- ============================================= -->
+  <div id="giantHeart" class="giant-heart hidden" aria-hidden="true">❤</div>
+
+  <!-- ============================================= -->
+  <!-- FINAL: constelación en forma de corazón -->
+  <!-- ============================================= -->
+  <svg id="constellationSvg" class="constellation hidden" viewBox="0 0 400 400" aria-hidden="true"></svg>
+
+  <!-- ============================================= -->
+  <!-- FINAL: mensaje para Cassandra -->
+  <!-- ============================================= -->
+  <div id="finalMessageOverlay" class="final-overlay hidden">
+    <div class="final-card">
+      <p class="final-icon">🌙</p>
+      <p id="finalMessageText" class="final-text"></p>
+      <button id="closeFinalBtn" class="btn-secondary" type="button">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- ============================================= -->
+  <!-- MÚSICA DE FONDO -->
+  <!-- Coloca tu archivo en music/heaven-can-wait.mp3 -->
+  <!-- ============================================= -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="music/heaven-can-wait.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
